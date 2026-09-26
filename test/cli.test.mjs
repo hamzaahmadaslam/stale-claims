@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
@@ -91,6 +91,30 @@ test("--dry-run prints the candidates, the questions and a token estimate withou
   assert.equal(calls.length, 0);
 });
 
+test("the output gives token counts and no cost: no dollar amount of its own, no cost field, no price in the code", async () => {
+  const args = [DOCS, "--today", TODAY];
+  const env = { TYPESAFE_API_KEY: KEY };
+  const report = await run(args, { env, fetchImpl: exampleFetch().fetchImpl });
+  const json = await run([...args, "--json"], { env, fetchImpl: exampleFetch().fetchImpl });
+  const dry = await run([...args, "--dry-run"]);
+  const dryJson = await run([...args, "--dry-run", "--json"]);
+  assert.match(report.stdout, /^Model jev-1\.13\.0, 4 requests, 11,171 input tokens, threshold 0\.8$/m);
+  assert.match(dry.stdout, /^4 requests to jev-latest, about 11,171 input tokens$/m);
+
+  // The sample pricing page states prices of its own, so a dollar sign may appear only inside a quoted claim.
+  for (const { stdout } of [report, dry]) {
+    assert.deepEqual(stdout.split("\n").filter((line) => line.includes("$") && !line.startsWith('      "')), []);
+  }
+  const keys = (value) => (value && typeof value === "object" ? Object.entries(value).flatMap(([key, inner]) => [key, ...keys(inner)]) : []);
+  for (const { stdout } of [json, dryJson]) {
+    assert.deepEqual(keys(JSON.parse(stdout)).filter((key) => /cost|usd|dollar/i.test(key)), []);
+  }
+  for (const file of readdirSync(new URL("../src/", import.meta.url))) {
+    const exported = Object.keys(await import(`../src/${file}`));
+    assert.deepEqual(exported.filter((name) => /price|cost|money/i.test(name)), [], file);
+  }
+});
+
 test("exit code 0 and a short report when every claim is lasting; no key is needed when nothing would be sent", async (t) => {
   const lasting = fixtureFetch((body) => ({
     model: "jev-1.13.0",
@@ -111,7 +135,7 @@ test("exit code 0 and a short report when every claim is lasting; no key is need
   writeFileSync(path.join(root, "a.md"), "---\nupdated: 2026-01-10\n---\nThe Pro plan costs $12 per month.\n");
   const { code, stdout } = await run([root, "--threshold", "0.9"], { env: { TYPESAFE_API_KEY: KEY }, fetchImpl: lasting.fetchImpl });
   assert.equal(code, 0);
-  assert.match(stdout, /Model jev-1\.13\.0, 1 request, 1,500 input tokens \(under \$0\.0001\), threshold 0\.9/);
+  assert.match(stdout, /Model jev-1\.13\.0, 1 request, 1,500 input tokens, threshold 0\.9/);
   assert.match(stdout, /review 0 {3}check by hand 0 {3}dated 0 {3}lasting 1 {3}steering 0/);
   assert.match(stdout, /No claim to review\./);
 

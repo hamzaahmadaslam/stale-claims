@@ -15,8 +15,6 @@ export const STATE_BUDGET = 16_000;
  * rough (four characters per token), so the budget leaves room for it to be low by half.
  */
 export const REQUEST_BUDGET = 40_000;
-/** US dollars per million input tokens for jev-1.13. Output tokens are free. */
-export const PRICE_PER_MILLION = 0.042;
 const CONCURRENCY = 4;
 
 const tokensOf = (value) => estimateTokens(JSON.stringify(value));
@@ -66,11 +64,11 @@ function buildRequest(document, group, { model, today, context }) {
   return { document, targets, body: { model, state, questions } };
 }
 
-/** Estimated input tokens and cost of a plan, for --dry-run. */
+/** Estimated input tokens of a plan, per request and in total, for --dry-run. */
 export function estimatePlan(plan) {
   const perRequest = plan.requests.map((request) => tokensOf(request.body));
   const tokens = perRequest.reduce((sum, n) => sum + n, 0);
-  return { perRequest, tokens, cost: (tokens * PRICE_PER_MILLION) / 1e6 };
+  return { perRequest, tokens };
 }
 
 const isProbability = (value) => typeof value === "number" && value >= 0 && value <= 1;

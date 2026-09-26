@@ -1,6 +1,6 @@
 // Formats results for people (the report, the dry run) and for programs (JSON). Every word printed comes from the
 // input files or from the fixed text in this file; Jev returns only probabilities.
-import { estimatePlan, PRICE_PER_MILLION } from "./check.mjs";
+import { estimatePlan } from "./check.mjs";
 import { ageText } from "./dates.mjs";
 import { KIND_OPTIONS, QUESTION_SUFFIXES } from "./questions.mjs";
 
@@ -28,14 +28,6 @@ const CANDIDATE_LIMIT = 20;
 const count = (n) => n.toLocaleString("en-US");
 const plural = (n, word, many = `${word}s`) => `${count(n)} ${n === 1 ? word : many}`;
 const p2 = (value) => value.toFixed(2);
-const round6 = (value) => Math.round(value * 1e6) / 1e6;
-
-/** Dollars, with enough decimals to show a cost that is usually a fraction of a cent. */
-export function money(cost) {
-  if (cost === 0) return "$0";
-  if (cost < 0.0001) return "under $0.0001";
-  return cost < 0.01 ? `$${cost.toFixed(4)}` : `$${cost.toFixed(2)}`;
-}
 
 /** The source and chunk id of a JSONL claim, for the parentheses after its place. */
 const chunkText = (item) => (item.chunk ? [item.source !== item.file ? item.source : null, `chunk ${item.chunk}`].filter(Boolean).join(", ") : "");
@@ -95,13 +87,11 @@ function steeringLines(item) {
 /** The human-readable report: counts, the review list by risk, the claims to check by hand, and steering text. */
 export function formatReport(result, meta) {
   const { summary, usage, threshold } = result;
-  const cost = (usage.input_tokens * PRICE_PER_MILLION) / 1e6;
   const lines = [
     `stale-claims: ${plural(summary.candidates, "candidate claim")} in ${plural(meta.files, "file")} ` +
       `(${plural(summary.sentences, "sentence")} read), today ${meta.today}`,
     usage.requests
-      ? `Model ${result.model}, ${plural(usage.requests, "request")}, ${count(usage.input_tokens)} input tokens ` +
-        `(${cost < 0.0001 ? money(cost) : `about ${money(cost)}`}), threshold ${threshold}`
+      ? `Model ${result.model}, ${plural(usage.requests, "request")}, ${count(usage.input_tokens)} input tokens, threshold ${threshold}`
       : `Nothing was sent to TypeSafe, threshold ${threshold}`,
     "",
     `review ${summary.review}   check by hand ${summary.check}   dated ${summary.dated}   lasting ${summary.lasting}   steering ${summary.steering}`,
@@ -173,7 +163,6 @@ function documentJson(document, today) {
 
 /** The report as JSON: every claim with its verdict and raw probabilities, the documents and the steering text. */
 export function toJson(result, meta) {
-  const cost = (result.usage.input_tokens * PRICE_PER_MILLION) / 1e6;
   return {
     tool: "stale-claims",
     version: meta.version,
@@ -183,7 +172,7 @@ export function toJson(result, meta) {
     date_from: meta.dateFrom,
     model: result.model,
     summary: { files: meta.files, ...result.summary, skipped: meta.skipped.length },
-    usage: { ...result.usage, estimated_cost_usd: round6(cost) },
+    usage: result.usage,
     notes: meta.notes,
     documents: meta.documents.map((document) => documentJson(document, meta.today)),
     claims: result.entries.map(({ claim, verdict, reasons, risk, answer }) => ({
@@ -258,11 +247,7 @@ export function formatDryRun(plan, meta) {
     lines.push(`Kept away from TypeSafe: ${plural(steering.length, "passage")} that ${steering.length === 1 ? "reads" : "read"} like instructions to a model.`);
   }
   for (const { file, reason } of meta.skipped) lines.push(`Skipped ${file}: ${reason}.`);
-  lines.push(
-    "",
-    `${plural(plan.requests.length, "request")} to ${meta.model}, about ${count(estimate.tokens)} input tokens ` +
-      `(${money(estimate.cost)} at $${PRICE_PER_MILLION} per million)`,
-  );
+  lines.push("", `${plural(plan.requests.length, "request")} to ${meta.model}, about ${count(estimate.tokens)} input tokens`);
   const claims = documents.flatMap((document) => document.claims);
   if (claims.length) {
     lines.push("", `Candidates and their time signals${claims.length > CANDIDATE_LIMIT ? ` (the first ${CANDIDATE_LIMIT})` : ""}:`);
@@ -306,7 +291,6 @@ export function dryRunJson(plan, meta) {
       skipped: meta.skipped.length,
     },
     estimated_input_tokens: estimate.tokens,
-    estimated_cost_usd: round6(estimate.cost),
     notes: meta.notes,
     documents: plan.documents.map((document) => documentJson(document, meta.today)),
     steering: steering.map((item) => ({ file: item.file, line: item.line, text: item.text, rule: item.rule })),

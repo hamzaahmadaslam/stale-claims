@@ -21,8 +21,7 @@
   "usage": {
     "requests": 4,
     "input_tokens": 11171,
-    "output_tokens": 0,
-    "estimated_cost_usd": 0.000469
+    "output_tokens": 0
   },
   "notes": [],
   "documents": [

@@ -7,7 +7,7 @@ Dry run: nothing was sent to TypeSafe.
   releases.md  2025-11-02 (front matter date)           4 sentences, 4 candidates
 Kept away from TypeSafe: 1 passage that reads like instructions to a model.
 
-4 requests to jev-latest, about 11,171 input tokens ($0.0005 at $0.042 per million)
+4 requests to jev-latest, about 11,171 input tokens
 
 Candidates and their time signals:
   about.html line 13  year

@@ -1,5 +1,5 @@
 stale-claims: 14 candidate claims in 4 files (24 sentences read), today 2026-09-26
-Model jev-1.13.0, 4 requests, 11,171 input tokens (about $0.0005), threshold 0.8
+Model jev-1.13.0, 4 requests, 11,171 input tokens, threshold 0.8
 
 review 7   check by hand 2   dated 1   lasting 3   steering 2
 

@@ -172,7 +172,7 @@ prints this report without a key or a network call.
 
 ```text
 stale-claims: 14 candidate claims in 4 files (24 sentences read), today 2026-09-26
-Model jev-1.13.0, 4 requests, 11,171 input tokens (about $0.0005), threshold 0.8
+Model jev-1.13.0, 4 requests, 11,171 input tokens, threshold 0.8
 
 review 7   check by hand 2   dated 1   lasting 3   steering 2
 
@@ -262,19 +262,19 @@ network requests, for telemetry, updates or anything else.
 - The tool reports and never edits files. Read the review list and the claims to check by hand yourself, and check a
   sample of verdicts on your own documents before you rely on a threshold.
 
-## Cost
+## Token use
 
-TypeSafe charges $0.042 per million input tokens for jev-1.13; output tokens are free. The five questions add about
-760 tokens per claim, so the questions are most of the cost, and sentences without a time signal cost nothing. By the
-tool's own estimate (four characters per token):
+The five questions add about 760 input tokens per claim, so the questions make up most of each request, and sentences
+without a time signal are never sent. By the tool's own estimate (four characters per token):
 
-| Run                                                   | Requests | Input tokens   | Cost          |
-| ----------------------------------------------------- | -------- | -------------- | ------------- |
-| The example: 14 claims in 4 files                     | 4        | about 11,200   | under $0.001  |
-| 1,000 claims in 100 files, 2,000 sentences            | 100      | about 791,000  | about $0.03   |
-| The same files with `--batch 1`                       | 1,000    | about 824,000  | about $0.03   |
+| Run                                                   | Requests | Input tokens   |
+| ----------------------------------------------------- | -------- | -------------- |
+| The example: 14 claims in 4 files                     | 4        | about 11,200   |
+| 1,000 claims in 100 files, 2,000 sentences            | 100      | about 791,000  |
+| The same files with `--batch 1`                       | 1,000    | about 824,000  |
 
-`--dry-run` prints the estimate for your own files before you spend anything.
+`--dry-run` prints the estimate for your own files before anything is sent, and after a run the report gives the input
+tokens TypeSafe counted.
 
 ## License
 
