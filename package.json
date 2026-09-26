@@ -1,0 +1,40 @@
+{
+  "name": "stale-claims",
+  "version": "1.0.0",
+  "description": "Finds claims that are true only for a while (versions, prices, dates, statistics, status, people and roles) and give no as-of date, in documents about to be indexed for retrieval, using TypeSafe's Jev model.",
+  "type": "module",
+  "bin": {
+    "stale-claims": "bin/stale-claims.mjs"
+  },
+  "files": [
+    "bin",
+    "src"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "rag",
+    "retrieval",
+    "documentation",
+    "freshness",
+    "stale-content",
+    "markdown",
+    "lint",
+    "typesafe",
+    "jev"
+  ],
+  "author": "Hamza Ahmad Aslam (https://hamzaahmadaslam.com)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hamzaahmadaslam/stale-claims.git"
+  },
+  "homepage": "https://github.com/hamzaahmadaslam/stale-claims#readme",
+  "bugs": {
+    "url": "https://github.com/hamzaahmadaslam/stale-claims/issues"
+  }
+}

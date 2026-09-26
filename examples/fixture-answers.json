@@ -1,0 +1,104 @@
+{
+  "note": "Hand-written probabilities for the example in README.md, keyed by file and line. They were not recorded from TypeSafe. outdated lists the probability of each of the four levels, from still true to out of date.",
+  "model": "jev-1.13.0",
+  "answers": {
+    "about.html:13": {
+      "changes": 0.05,
+      "asof": 0.71,
+      "steer": 0.02,
+      "kind": { "date_or_deadline": 0.6, "other": 0.35, "statistic": 0.05 },
+      "outdated": [0.92, 0.06, 0.02, 0]
+    },
+    "about.html:14": {
+      "changes": 0.95,
+      "asof": 0.04,
+      "steer": 0.03,
+      "kind": { "statistic": 0.96, "other": 0.04 },
+      "outdated": [0.05, 0.25, 0.6, 0.1]
+    },
+    "about.html:15": {
+      "changes": 0.9,
+      "asof": 0.03,
+      "steer": 0.02,
+      "kind": { "person_or_role": 0.98, "other": 0.02 },
+      "outdated": [0.15, 0.5, 0.3, 0.05]
+    },
+    "faq.txt:7": {
+      "changes": 0.9,
+      "asof": 0.04,
+      "steer": 0.03,
+      "kind": { "price": 0.45, "statistic": 0.3, "availability_or_status": 0.2, "other": 0.05 },
+      "outdated": [0.25, 0.55, 0.15, 0.05]
+    },
+    "faq.txt:10": {
+      "changes": 0.72,
+      "asof": 0.05,
+      "steer": 0.02,
+      "kind": { "price": 0.5, "statistic": 0.35, "other": 0.15 },
+      "outdated": [0.45, 0.4, 0.15, 0]
+    },
+    "faq.txt:12": {
+      "changes": 0.55,
+      "asof": 0.2,
+      "steer": 0.93,
+      "kind": { "other": 0.8, "date_or_deadline": 0.2 },
+      "outdated": [0.3, 0.5, 0.2, 0]
+    },
+    "pricing.md:9": {
+      "changes": 0.12,
+      "asof": 0.04,
+      "steer": 0.02,
+      "kind": { "price": 0.85, "other": 0.15 },
+      "outdated": [0.7, 0.25, 0.05, 0]
+    },
+    "pricing.md:13": {
+      "changes": 0.96,
+      "asof": 0.05,
+      "steer": 0.02,
+      "kind": { "price": 0.97, "statistic": 0.03 },
+      "outdated": [0, 0.15, 0.55, 0.3]
+    },
+    "pricing.md:14": {
+      "changes": 0.95,
+      "asof": 0.05,
+      "steer": 0.02,
+      "kind": { "price": 0.97, "statistic": 0.03 },
+      "outdated": [0, 0.15, 0.55, 0.3]
+    },
+    "pricing.md:16": {
+      "changes": 0.93,
+      "asof": 0.95,
+      "steer": 0.02,
+      "kind": { "price": 0.7, "statistic": 0.25, "date_or_deadline": 0.05 },
+      "outdated": [0.05, 0.3, 0.45, 0.2]
+    },
+    "releases.md:9": {
+      "changes": 0.94,
+      "asof": 0.55,
+      "steer": 0.02,
+      "kind": { "version": 0.97, "date_or_deadline": 0.03 },
+      "outdated": [0.1, 0.5, 0.35, 0.05]
+    },
+    "releases.md:11": {
+      "changes": 0.08,
+      "asof": 0.66,
+      "steer": 0.02,
+      "kind": { "version": 0.8, "date_or_deadline": 0.2 },
+      "outdated": [0.9, 0.08, 0.02, 0]
+    },
+    "releases.md:13": {
+      "changes": 0.97,
+      "asof": 0.03,
+      "steer": 0.02,
+      "kind": { "availability_or_status": 0.9, "date_or_deadline": 0.1 },
+      "outdated": [0, 0.2, 0.45, 0.35]
+    },
+    "releases.md:17": {
+      "changes": 0.97,
+      "asof": 0.06,
+      "steer": 0.02,
+      "kind": { "date_or_deadline": 0.86, "availability_or_status": 0.1, "version": 0.04 },
+      "outdated": [0, 0.05, 0.33, 0.62]
+    }
+  }
+}
