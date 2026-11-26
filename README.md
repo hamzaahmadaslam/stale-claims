@@ -93,7 +93,7 @@ sentence, heading or file name from your documents is ever written into a questi
 Needs Node.js 20 or later. There are no dependencies.
 
 ```sh
-npm install -g github:hamzaahmadaslam/stale-claims
+npm install -g @hamzaahmadaslam/stale-claims
 ```
 
 ## Usage

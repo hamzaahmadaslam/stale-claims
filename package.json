@@ -1,5 +1,5 @@
 {
-  "name": "stale-claims",
+  "name": "@hamzaahmadaslam/stale-claims",
   "version": "1.0.0",
   "description": "Finds claims that are true only for a while (versions, prices, dates, statistics, status, people and roles) and give no as-of date, in documents about to be indexed for retrieval, using TypeSafe's Jev model.",
   "type": "module",
@@ -33,8 +33,11 @@
     "type": "git",
     "url": "git+https://github.com/hamzaahmadaslam/stale-claims.git"
   },
-  "homepage": "https://github.com/hamzaahmadaslam/stale-claims#readme",
+  "homepage": "https://hamzaahmadaslam.com/open-source/stale-claims",
   "bugs": {
     "url": "https://github.com/hamzaahmadaslam/stale-claims/issues"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
